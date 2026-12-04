@@ -4,20 +4,20 @@ A modern, minimal, responsive browser-based music player built exclusively with 
 
 ## Overview
 
-**Melody** features a dark glassmorphic aesthetic with electric purple and vibrant blue accents, smooth micro-interactions, and a complete HTML5 Audio API playback engine. It works immediately when opened directly in any modern web browser (`file://`) or served from a local/static web server.
+**Melody** features a clean, minimal dark interface with electric purple accents, crisp typography, and a complete HTML5 Audio API playback engine. It works immediately when opened directly in any modern web browser (`file://`) or served from a local/static web server.
 
 ## Features
 
-- **Dark Premium UI**: Deep charcoal backdrop with subtle ambient glows, rounded album artwork, clean typography, and smooth transitions.
+- **Minimal Dark UI**: Deep charcoal surfaces, subtle hairline borders, rounded geometric album artwork, clean typography, and smooth transitions.
 - **Full Playback Controls**:
-  - **Play / Pause** with synchronized icon and status badge updates across both the main player and playlist rows.
+  - **Play / Pause** with synchronized icon updates across both the main player and playlist rows.
   - **Previous / Next** track navigation with wrap-around queue looping.
   - **Auto-Next**: Automatically advances to and plays the next track when the current track finishes.
 - **Interactive Progress & Seeking**:
   - Real-time progress bar and `MM:SS` current time / total duration display.
   - Smooth click-and-drag seeking without UI jitter.
 - **Volume & Mute Memory**:
-  - `0–100%` volume slider with live percentage readout.
+  - `0–100%` volume slider with accessible `aria-valuetext` and tooltip feedback.
   - Mute/unmute toggle that remembers and restores your previous volume level.
 - **Curated 6-Track Playlist**:
   - Displays track number, artwork thumbnail, song title, artist, and per-row play/pause button.

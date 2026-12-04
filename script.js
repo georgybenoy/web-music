@@ -10,27 +10,14 @@
   // --------------------------------------------------------------------------
 
   /**
-   * Generates crisp, custom SVG album artwork as a data URI so cover images
-   * load reliably offline and online with zero external dependencies.
+   * Generates clean, minimalist geometric SVG album artwork as a data URI
+   * so cover images load reliably offline and online with zero external assets.
    */
-  function createCoverArtwork({ primary, secondary, accent, title, motif }) {
+  function createCoverArtwork({ background, elements }) {
     const svg = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-        <defs>
-          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="${primary}" />
-            <stop offset="100%" stop-color="${secondary}" />
-          </linearGradient>
-          <radialGradient id="orb" cx="65%" cy="35%" r="55%">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.9" />
-            <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="400" height="400" fill="url(#bg)" />
-        <circle cx="260" cy="140" r="180" fill="url(#orb)" />
-        ${motif}
-        <rect x="24" y="24" width="352" height="352" rx="20" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
-        <text x="36" y="356" fill="rgba(255,255,255,0.75)" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="3">${title.toUpperCase()}</text>
+        <rect width="400" height="400" fill="${background}" />
+        ${elements}
       </svg>
     `.trim();
 
@@ -146,14 +133,11 @@
         arpPattern: [0, 1, 2, 1, 0, 2, 1, 2],
       }),
       coverImg: createCoverArtwork({
-        primary: "#1e1035",
-        secondary: "#0d1b3e",
-        accent: "#a855f7",
-        title: "Midnight Neon",
-        motif: `
-          <circle cx="200" cy="185" r="95" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
-          <circle cx="200" cy="185" r="62" fill="none" stroke="#c084fc" stroke-width="3" />
-          <path d="M90 250 Q200 175 310 250" fill="none" stroke="#60a5fa" stroke-width="3" opacity="0.8" />
+        background: "#181826",
+        elements: `
+          <polygon points="0,400 400,120 400,400" fill="#2b2142" />
+          <circle cx="200" cy="200" r="96" fill="#8b5cf6" />
+          <circle cx="200" cy="200" r="36" fill="#f4f4f6" />
         `,
       }),
     },
@@ -174,14 +158,11 @@
         bassGain: 0.2,
       }),
       coverImg: createCoverArtwork({
-        primary: "#0f172a",
-        secondary: "#311042",
-        accent: "#3b82f6",
-        title: "Velvet Horizon",
-        motif: `
-          <path d="M0 240 Q100 185 200 225 T400 210 L400 400 L0 400 Z" fill="rgba(59,130,246,0.22)" />
-          <path d="M0 275 Q140 230 260 270 T400 250 L400 400 L0 400 Z" fill="rgba(168,85,247,0.25)" />
-          <circle cx="135" cy="135" r="46" fill="rgba(255,255,255,0.14)" />
+        background: "#1f242d",
+        elements: `
+          <rect x="0" y="210" width="400" height="190" fill="#9a4e3a" />
+          <rect x="0" y="275" width="400" height="125" fill="#d97757" />
+          <circle cx="275" cy="135" r="56" fill="#f3e9dc" />
         `,
       }),
     },
@@ -201,16 +182,12 @@
         arpPattern: [2, 1, 0, 1, 2, 0, 1, 2],
       }),
       coverImg: createCoverArtwork({
-        primary: "#190e36",
-        secondary: "#09243d",
-        accent: "#8b5cf6",
-        title: "Starlight Drift",
-        motif: `
-          <polygon points="200,85 290,245 110,245" fill="none" stroke="rgba(196,181,253,0.6)" stroke-width="2.5" />
-          <polygon points="200,115 265,230 135,230" fill="rgba(139,92,246,0.22)" />
-          <circle cx="290" cy="110" r="5" fill="#ffffff" />
-          <circle cx="105" cy="145" r="3" fill="#c4b5fd" />
-          <circle cx="315" cy="210" r="4" fill="#93c5fd" />
+        background: "#16201c",
+        elements: `
+          <circle cx="200" cy="400" r="280" fill="#2d4238" />
+          <circle cx="200" cy="400" r="200" fill="#4f6d5c" />
+          <circle cx="200" cy="400" r="118" fill="#a3b8a6" />
+          <circle cx="110" cy="108" r="24" fill="#e6ebe5" />
         `,
       }),
     },
@@ -231,13 +208,12 @@
         bassGain: 0.28,
       }),
       coverImg: createCoverArtwork({
-        primary: "#0c1438",
-        secondary: "#270f3b",
-        accent: "#6366f1",
-        title: "Electric Pulse",
-        motif: `
-          <polyline points="55,205 115,205 145,135 180,260 220,115 255,235 285,180 345,180" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          <polyline points="55,205 115,205 145,135 180,260 220,115 255,235 285,180 345,180" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+        background: "#11131a",
+        elements: `
+          <rect x="48" y="48" width="140" height="140" fill="#3b82f6" />
+          <rect x="212" y="48" width="140" height="140" fill="#1e293b" />
+          <rect x="48" y="212" width="140" height="140" fill="#1e293b" />
+          <circle cx="282" cy="282" r="70" fill="#f4f4f6" />
         `,
       }),
     },
@@ -258,15 +234,13 @@
         bassGain: 0.18,
       }),
       coverImg: createCoverArtwork({
-        primary: "#12121f",
-        secondary: "#1f1538",
-        accent: "#7c3aed",
-        title: "Obsidian Rain",
-        motif: `
-          <line x1="120" y1="90" x2="95" y2="210" stroke="rgba(196,181,253,0.45)" stroke-width="2" stroke-linecap="round" />
-          <line x1="190" y1="75" x2="160" y2="235" stroke="rgba(96,165,250,0.55)" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="255" y1="100" x2="230" y2="220" stroke="rgba(168,85,247,0.55)" stroke-width="2" stroke-linecap="round" />
-          <line x1="305" y1="120" x2="285" y2="205" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round" />
+        background: "#1c1c21",
+        elements: `
+          <rect x="64" y="72" width="32" height="256" fill="#4b4b57" />
+          <rect x="128" y="112" width="32" height="216" fill="#737384" />
+          <rect x="192" y="56" width="32" height="272" fill="#a1a1b0" />
+          <rect x="256" y="144" width="32" height="184" fill="#d4d4dc" />
+          <rect x="320" y="96" width="16" height="232" fill="#8b5cf6" />
         `,
       }),
     },
@@ -286,14 +260,11 @@
         arpPattern: [0, 1, 2, 1, 2, 1, 0, 2],
       }),
       coverImg: createCoverArtwork({
-        primary: "#1d103b",
-        secondary: "#0e293d",
-        accent: "#38bdf8",
-        title: "Solaris Bloom",
-        motif: `
-          <circle cx="200" cy="180" r="72" fill="rgba(56,189,248,0.22)" stroke="rgba(168,85,247,0.75)" stroke-width="3" />
-          <circle cx="200" cy="180" r="40" fill="rgba(168,85,247,0.35)" />
-          <circle cx="200" cy="180" r="14" fill="#ffffff" opacity="0.85" />
+        background: "#231a16",
+        elements: `
+          <circle cx="200" cy="200" r="120" fill="#b45309" />
+          <circle cx="200" cy="200" r="80" fill="#f59e0b" />
+          <rect x="0" y="250" width="400" height="150" fill="#171210" />
         `,
       }),
     },
@@ -315,7 +286,6 @@
   // --------------------------------------------------------------------------
   const playerCard = document.querySelector(".player-card");
   const coverArt = document.getElementById("cover-art");
-  const playerStatus = document.getElementById("player-status");
   const trackTitle = document.getElementById("track-title");
   const trackArtist = document.getElementById("track-artist");
   const errorBanner = document.getElementById("error-banner");
@@ -335,7 +305,6 @@
   const volumeHighIcon = document.getElementById("volume-high-icon");
   const volumeMutedIcon = document.getElementById("volume-muted-icon");
   const volumeSlider = document.getElementById("volume-slider");
-  const volumeValue = document.getElementById("volume-value");
 
   const playlistCount = document.getElementById("playlist-count");
   const playlistList = document.getElementById("playlist-list");
@@ -391,17 +360,14 @@
     playPauseBtn.setAttribute("aria-label", label);
     playPauseBtn.setAttribute("title", label);
 
-    if (errorBanner.hasAttribute("hidden")) {
-      playerStatus.textContent = isPlaying ? "Now Playing" : "Paused";
-    }
-
     updatePlaylistHighlight();
   }
 
   function updateVolumeUI() {
     const effectivePercent = audio.muted ? 0 : Math.round(audio.volume * 100);
     volumeSlider.value = String(effectivePercent);
-    volumeValue.textContent = `${effectivePercent}%`;
+    volumeSlider.setAttribute("aria-valuetext", `${effectivePercent}%`);
+    volumeSlider.title = `Volume: ${effectivePercent}%`;
     setSliderFill(volumeSlider, effectivePercent);
 
     const isMutedState = audio.muted || audio.volume === 0;
@@ -551,14 +517,12 @@
     coverArt.alt = `${song.title} by ${song.artist} album artwork`;
     trackTitle.textContent = song.title;
     trackArtist.textContent = song.artist;
-    playerStatus.textContent = shouldAutoPlay ? "Loading..." : "Ready to Play";
 
     if (!song.audioSrc) {
       isPlaying = false;
       audio.removeAttribute("src");
       audio.load();
       showError(`Unable to load audio for "${song.title}". Audio source is missing.`);
-      playerStatus.textContent = "Audio Unavailable";
       updatePlaybackStateUI();
       return;
     }
@@ -572,7 +536,6 @@
     } else {
       isPlaying = false;
       updatePlaybackStateUI();
-      playerStatus.textContent = "Ready to Play";
     }
   }
 
@@ -665,7 +628,6 @@
     totalDurationEl.textContent = "00:00";
     showError(`Unable to play "${title}". The audio file could not be loaded.`);
     updatePlaybackStateUI();
-    playerStatus.textContent = "Audio Unavailable";
   });
 
   // --------------------------------------------------------------------------
